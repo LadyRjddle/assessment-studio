@@ -1,11 +1,18 @@
-# Assessment Studio
-## Run locally
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your-key   # Windows: set ANTHROPIC_API_KEY=your-key
-    streamlit run app.py
-The demo case works without a key; "Generate assessment" needs one.
+# ASSESS | Decision Studio
 
-## Deploy
-Push this folder to a **private** GitHub repository. GitHub stores the code but does not run Python apps:
-use Streamlit Community Cloud (add ANTHROPIC_API_KEY under Secrets) or a company server.
-Restrict who can open the app, and do not process client minutes until your company has approved the hosting and the AI provider.
+## Deploy to Streamlit Community Cloud
+
+1. Upload `app.py`, `studio.html`, `requirements.txt`, and `.streamlit/config.toml` to the root of your GitHub repository, keeping the `.streamlit` folder.
+2. In Streamlit Community Cloud, select your repository and set the entrypoint to `app.py`.
+3. Deploy or reboot the existing app.
+
+The app embeds a self-contained HTML/JavaScript frontend in Streamlit. The evaluation matrix, rationale editing, heatmap, ranking, process and findings are interactive. Data is stored in the browser's localStorage and can be exported as JSON. Browser-local changes are not shared between users or synchronized with Python or GitHub. The dataset is illustrative, not client-validated. No LLM backend is connected.
+
+If your old app uses a different entrypoint (for example `streamlit_app.py`), either update the entrypoint in Streamlit settings or rename `app.py` to that filename.
+
+## Local run
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
