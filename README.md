@@ -1,18 +1,22 @@
-# ASSESS | Decision Studio
+# ASSESS | Flexible Process Studio
 
-## Deploy to Streamlit Community Cloud
+Replace the corresponding files in your GitHub repository and preserve the `.streamlit` folder. Set the Streamlit Community Cloud entrypoint to `app.py` (or rename the entrypoint to match your existing deployment).
 
-1. Upload `app.py`, `studio.html`, `requirements.txt`, and `.streamlit/config.toml` to the root of your GitHub repository, keeping the `.streamlit` folder.
-2. In Streamlit Community Cloud, select your repository and set the entrypoint to `app.py`.
-3. Deploy or reboot the existing app.
+Files: `app.py`, `studio.html`, `app.js`, `requirements.txt`, `.streamlit/config.toml`.
 
-The app embeds a self-contained HTML/JavaScript frontend in Streamlit. The evaluation matrix, rationale editing, heatmap, ranking, process and findings are interactive. Data is stored in the browser's localStorage and can be exported as JSON. Browser-local changes are not shared between users or synchronized with Python or GitHub. The dataset is illustrative, not client-validated. No LLM backend is connected.
+## What changed
+- Free positioning of process nodes by pointer drag, including cross-lane moves.
+- Visible directional SVG arrows; create/remove links and automatically connect by horizontal stage order.
+- Editable activity labels, actor, system and node type (activity/decision).
+- Drag pain point badges onto activities; change associations from Findings; use heuristic suggestions.
+- Findings cards have dedicated spacing, no overlapping labels.
+- Existing editable scenario scoring, rationale editor and live heatmap retained.
 
-If your old app uses a different entrypoint (for example `streamlit_app.py`), either update the entrypoint in Streamlit settings or rename `app.py` to that filename.
+## Limitations
+- The offline suggestion engine is **keyword-based**, not an LLM. Confirm all placements manually.
+- The canvas is 1550 x 650 with horizontal scrolling and a fixed set of background lane bands. Nodes can move freely within it, but this is not a full BPMN editor.
+- Browser `localStorage` retains changes per browser only. Data is not shared across users or saved to GitHub. Export JSON to back up your edits.
+- Illustrative data only, not client assessment results.
 
-## Local run
-
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+## Local launch
+`pip install -r requirements.txt` then `streamlit run app.py`.
